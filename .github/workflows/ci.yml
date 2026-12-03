@@ -113,3 +113,15 @@ jobs:
           cache-from: type=gha,scope=magento-2.4.8-p3
           cache-to: type=gha,mode=max,scope=magento-2.4.8-p3
       - run: bash dev/integration/run.sh
+
+  # Every released version (manifest and vX.Y.Z tags) has its CHANGELOG.md section.
+  changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash .github/scripts/check-changelog.sh
