@@ -4,7 +4,7 @@ Know before your customers when your checkout breaks.
 
 *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
 
-The server answers, the home page loads, and yet nobody can order: an updated module broke the "Place order" button, the cart stays empty, the payment page is blank. An uptime check does not see it. This module connects your Magento shop to [Pathly](https://pathlyhq.com):
+The server answers, the home page loads, and yet nobody can order: an updated module broke the "Place order" button, the cart stays empty, the payment page is blank. An uptime check does not see it. This module connects your Magento shop to [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-magento):
 
 - **Ping**: as soon as the module is connected, Pathly checks every 5 minutes that the shop answers. A Ping that already exists for the shop is attached, without duplicate.
 - **Flow of the checkout, prepared by Lumi**: Lumi, the assistant of Pathly, recognizes Magento and prepares the Flow of your checkout: add a product to the cart, then go to the payment page. Lumi also proposes the customer sign-in and the contact form. Each proposed Flow is replayed before it is shown to you. You validate it in one click.

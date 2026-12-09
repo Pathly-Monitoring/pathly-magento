@@ -4,7 +4,7 @@ Sachez avant vos clients quand votre tunnel de commande casse.
 
 *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
 
-Le serveur répond, la page d'accueil s'affiche, et pourtant plus personne ne peut commander : un module mis à jour a cassé le bouton « Passer commande », le panier reste vide, la page de paiement est blanche. Un simple test de disponibilité ne le voit pas. Ce module relie votre boutique Magento à [Pathly](https://pathlyhq.com) :
+Le serveur répond, la page d'accueil s'affiche, et pourtant plus personne ne peut commander : un module mis à jour a cassé le bouton « Passer commande », le panier reste vide, la page de paiement est blanche. Un simple test de disponibilité ne le voit pas. Ce module relie votre boutique Magento à [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-magento) :
 
 - **Ping** : dès la connexion, Pathly vérifie toutes les 5 minutes que la boutique répond. Un Ping déjà créé pour la boutique est rattaché, sans doublon.
 - **Flow du tunnel préparé par Lumi** : Lumi, l'assistant de Pathly, reconnaît Magento et prépare le Flow de votre tunnel : ajouter un produit au panier, puis aller jusqu'à la page de paiement. Il propose aussi la connexion client et le formulaire de contact. Chaque Flow proposé est rejoué avant de vous être montré. Vous le validez en un clic.
