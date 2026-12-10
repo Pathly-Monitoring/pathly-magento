@@ -1,5 +1,9 @@
 # Pathly for Magento
 
+[![Checkout verified by Pathly](https://pathlyhq.com/api/v1/badge/pathlyhq.com.svg)](https://pathlyhq.com/en?src=badge&utm_source=github-readme&utm_medium=readme&utm_campaign=pathly-magento)
+
+**See also:** [AttackScout](https://attackscout.com/?utm_source=github-readme&utm_medium=readme&utm_campaign=pathly-magento), a free external security audit of any website.
+
 Know before your customers when your checkout breaks.
 
 *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
