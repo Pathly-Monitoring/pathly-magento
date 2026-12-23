@@ -14,6 +14,7 @@ use Pathly\Monitoring\Model\Api\ClientFactory;
 use Pathly\Monitoring\Model\Config;
 use Pathly\Monitoring\Model\Dashboard\StatusProvider;
 use Pathly\Monitoring\Model\ErrorMessage;
+use Pathly\Monitoring\Model\DeploySignal;
 use Pathly\Monitoring\Model\Fingerprint;
 use Pathly\Monitoring\Model\Flows;
 use Pathly\Monitoring\Model\Replay;
@@ -35,6 +36,7 @@ class ReplayTest extends TestCase
     private Client $client;
     private ClientFactory $clients;
     private StatusProvider $status;
+    private DeploySignal $signal;
 
     private function replay(array $state = []): Replay
     {
@@ -50,6 +52,7 @@ class ReplayTest extends TestCase
         $this->clients = $this->createMock(ClientFactory::class);
         $this->clients->method('create')->willReturn($this->client);
         $this->status = $this->createMock(StatusProvider::class);
+        $this->signal = $this->createMock(DeploySignal::class);
         $memory = $this->memoryState($state);
         return new Replay(
             $config,
@@ -59,7 +62,8 @@ class ReplayTest extends TestCase
             $maintenance,
             new ErrorMessage(),
             $this->status,
-            new Flows($memory, $config)
+            new Flows($memory, $config),
+            $this->signal
         );
     }
 
@@ -115,6 +119,32 @@ class ReplayTest extends TestCase
         $this->client->expects($this->once())->method('runScenario')->with(self::FLOW_A);
         $this->assertSame('replayed', $replay->check()['result']);
         $this->assertSame('setup_upgrade', $this->flag['lastReplay']['reason']);
+    }
+
+    public function testSetupUpgradeTellsPathlyOnce(): void
+    {
+        $replay = $this->replay(['fingerprint' => 'fp1']);
+        $replay->markPending('setup_upgrade');
+        $this->signal->expects($this->once())->method('send')->with('setup_upgrade');
+        $replay->check();
+        $this->assertSame($this->flag['replayPending']['at'] ?? $this->flag['deploySignalFor'], $this->flag['deploySignalFor']);
+        $replay->check();
+    }
+
+    public function testModuleUpdateTellsPathlyWithItsReason(): void
+    {
+        $this->fingerprint = 'fp2';
+        $replay = $this->replay(['fingerprint' => 'fp1']);
+        $this->signal->expects($this->once())->method('send')->with('update_module');
+        $replay->check();
+    }
+
+    public function testNoSignalDuringMaintenance(): void
+    {
+        $this->maintenance = true;
+        $replay = $this->replay(['fingerprint' => 'fp1', 'replayPending' => ['reason' => 'setup_upgrade', 'at' => 5]]);
+        $this->signal->expects($this->never())->method('send');
+        $this->assertSame(['result' => 'maintenance'], $replay->check());
     }
 
     public function testDisabledReplayForgetsTheRequest(): void

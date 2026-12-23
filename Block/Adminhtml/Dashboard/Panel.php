@@ -76,6 +76,53 @@ class Panel extends Template
     }
 
     /**
+     * The sentence read in two seconds, and its CSS class.
+     *
+     * @param array $panel
+     * @return array{0: string, 1: string}
+     */
+    public function headline(array $panel): array
+    {
+        $problems = (int) ($panel['problems'] ?? 0);
+        if ($problems > 0) {
+            $text = $problems === 1
+                ? __('%1 problem on your cart', $problems)
+                : __('%1 problems on your cart', $problems);
+            return [(string) $text, 'pathly-fail'];
+        }
+        $known = ($panel['ping']['status'] ?? null) !== null;
+        foreach ($panel['flows'] ?? [] as $flow) {
+            $known = $known || $flow['status'] !== null;
+        }
+        return $known ? [(string) __('All good'), 'pathly-ok'] : [(string) __('Waiting for the first tests'), 'pathly-pending'];
+    }
+
+    /**
+     * Tests passed and proposals waiting, on one line.
+     *
+     * @param array $panel
+     * @return string
+     */
+    public function counts(array $panel): string
+    {
+        $passed = (int) ($panel['passed'] ?? 0);
+        $proposals = (int) ($panel['proposals'] ?? 0);
+        $tests = $passed === 1 ? __('%1 test passed', $passed) : __('%1 tests passed', $passed);
+        $offers = $proposals === 1 ? __('%1 proposal', $proposals) : __('%1 proposals', $proposals);
+        return $tests . ' · ' . $offers;
+    }
+
+    /**
+     * Action of the button "I just updated".
+     *
+     * @return string
+     */
+    public function getDeployedUrl(): string
+    {
+        return $this->getUrl('pathly/deployed/send');
+    }
+
+    /**
      * Label of a state.
      *
      * @param string|null $status
@@ -130,7 +177,7 @@ class Panel extends Template
             'ping' => __('Ping'),
             'flow' => __('Flow'),
             'runs' => __('Flow minutes this month'),
-            'assistantTrials' => __('Lumi trials today'),
+            'assistantTrials' => __('Agent trials today'),
         ];
         return (string) ($names[$name] ?? $name);
     }

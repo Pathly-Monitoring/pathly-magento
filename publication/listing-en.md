@@ -10,7 +10,7 @@ Know before your customers when your checkout breaks. Ping checks that the shop 
 
 ## Long description
 
-**The extension is free. It connects to a Pathly account: the Solo plan is free, without credit card. Paid Pathly plans are a separate subscription (prices on pathlyhq.com).**
+**The extension is free. It connects to a Pathly account: 50 Ping are free and the 14-day trial needs no card. The Pathly subscription is separate (prices on pathlyhq.com).**
 
 ### The problem
 
@@ -18,15 +18,15 @@ The server answers, the home page loads, and yet nobody can order: an updated mo
 
 ### What the extension does
 
-Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.
+Pathly tests your site like a visitor and tells you when something breaks.
 
 - **Ping**: as soon as you connect, Pathly checks every 5 minutes that your shop answers. A Ping that already exists for the shop is attached, without duplicate.
-- **Flow prepared by Lumi**: Lumi, the assistant of Pathly, recognizes Magento and prepares the Flow of your checkout: add a product to the cart, then go to the payment page. It also proposes the customer sign-in and the contact form. Each proposed Flow is replayed before it is shown to you. You validate it in one click.
+- **Flow prepared by Pathly**: Pathly, the AI test agent, recognizes Magento and prepares the Flow of your checkout: add a product to the cart, then go to the payment page. It also proposes the customer sign-in and the contact form. Each proposed Flow is replayed before it is shown to you. You validate it in one click.
 - **Replay after an update**: after `setup:upgrade`, or when Magento or a module changes version, Pathly replays the Flow as soon as the maintenance mode is off. Within minutes, you know whether the update broke the checkout.
 - **Dashboard panel**: state of the Ping and of the Flow, date and screenshot of the last failure, plan and quotas, link to Pathly.
 - **Availability badge** in the footer or as a widget, linked to your public status page. Off by default.
 
-### Lumi does nothing behind your back
+### Pathly does nothing behind your back
 
 It pays nothing, submits no form and only types test values. You validate each Flow before it is saved.
 
@@ -67,15 +67,15 @@ Only if you turn the badge on: a small image in the footer, served by your shop,
 **What if I uninstall the extension?**
 Its settings, state and scheduled jobs are deleted from the shop. Your Ping and Flows stay in your Pathly account, where you can delete them.
 
-**Does Lumi recognize every shop?**
-It recognizes Magento. If your theme is heavily customized and Lumi does not find the checkout, you can record the Flow yourself in Pathly, without code, then type its identifier in "Other Flows to replay".
+**Does Pathly recognize every shop?**
+It recognizes Magento. If your theme is heavily customized and Pathly does not find the checkout, you can record the Flow yourself in Pathly, without code, then type its identifier in "Other Flows to replay".
 
 ## Release notes (text, for the technical submission)
 
 1.0.0
 - Connection with an API key, link to create a free account.
 - Ping of the shop created or attached automatically.
-- Flow of the checkout prepared by Lumi, validated in one click.
+- Flow of the checkout prepared by Pathly, validated in one click.
 - Replay of the Flows after setup:upgrade or a version change of Magento or of a module.
 - Dashboard panel: state, last failure with screenshot, plan and quotas.
 - Availability badge, off by default, served by the shop.

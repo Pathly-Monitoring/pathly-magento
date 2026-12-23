@@ -33,6 +33,7 @@ class Replay
      * @param ErrorMessage $errors
      * @param StatusProvider $status
      * @param Flows $flows
+     * @param DeploySignal $signal
      */
     public function __construct(
         private readonly Config $config,
@@ -42,7 +43,8 @@ class Replay
         private readonly MaintenanceMode $maintenance,
         private readonly ErrorMessage $errors,
         private readonly StatusProvider $status,
-        private readonly Flows $flows
+        private readonly Flows $flows,
+        private readonly DeploySignal $signal
     ) {
     }
 
@@ -80,6 +82,7 @@ class Replay
         if ($this->maintenance->isOn()) {
             return ['result' => 'maintenance'];
         }
+        $this->signalOnce($pending);
         $last = $this->state->get('lastReplay', []);
         $lastAt = is_array($last) ? (int) ($last['at'] ?? 0) : 0;
         if (!$force && time() - $lastAt < self::MIN_INTERVAL_SEC) {
@@ -112,6 +115,22 @@ class Replay
         ]);
         $this->status->clean();
         return ['result' => 'replayed', 'queued' => $queued, 'errors' => $errors];
+    }
+
+    /**
+     * Tell Pathly that the shop changed, once per update, even when no Flow exists yet.
+     *
+     * @param array|null $pending
+     * @return void
+     */
+    private function signalOnce(?array $pending): void
+    {
+        if ($pending === null || $this->state->get('deploySignalFor') === ($pending['at'] ?? null)) {
+            return;
+        }
+        $reason = ($pending['reason'] ?? '') === 'modules' ? 'update_module' : 'setup_upgrade';
+        $this->signal->send($reason);
+        $this->state->set(['deploySignalFor' => $pending['at'] ?? null]);
     }
 
     /**

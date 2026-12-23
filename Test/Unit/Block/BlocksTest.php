@@ -85,7 +85,7 @@ class BlocksTest extends TestCase
             $this->createMock(SecureHtmlRenderer::class)
         );
         $html = $this->elementHtml($block);
-        $this->assertStringContainsString('Create a free account', $html);
+        $this->assertStringContainsString('Start the 14-day trial', $html);
         $this->assertStringContainsString('ref=magento&amp;utm_source=magento&amp;utm_medium=module', $html);
         $this->assertStringContainsString('org:read scenarios:read', $html);
     }
@@ -163,7 +163,7 @@ class BlocksTest extends TestCase
     public function testLumiBlockForARoleWithoutLumi(): void
     {
         $this->allowed = false;
-        $this->assertStringContainsString('does not allow you to use Lumi', $this->elementHtml($this->lumiBlock()));
+        $this->assertStringContainsString('does not allow you to use the Pathly agent', $this->elementHtml($this->lumiBlock()));
     }
 
     private function panel(): Panel
@@ -195,8 +195,23 @@ class BlocksTest extends TestCase
         $this->assertSame('3 / 50', $panel->quotaLabel(['used' => 3, 'limit' => 50]));
         $this->assertSame('0 / unlimited', $panel->quotaLabel([]));
         $this->assertSame('Ping', $panel->quotaName('ping'));
-        $this->assertSame('Lumi trials today', $panel->quotaName('assistantTrials'));
+        $this->assertSame('Agent trials today', $panel->quotaName('assistantTrials'));
         $this->assertSame('other', $panel->quotaName('other'));
+    }
+
+    public function testPanelHeadlineAndCounts(): void
+    {
+        $panel = $this->panel();
+        $this->assertSame(['All good', 'pathly-ok'], $panel->headline(['ping' => ['status' => 'ok'], 'flows' => []]));
+        $this->assertSame(
+            ['Waiting for the first tests', 'pathly-pending'],
+            $panel->headline(['ping' => ['status' => null], 'flows' => [['status' => null]]])
+        );
+        $this->assertSame(['1 problem on your cart', 'pathly-fail'], $panel->headline(['problems' => 1]));
+        $this->assertSame(['2 problems on your cart', 'pathly-fail'], $panel->headline(['problems' => 2]));
+        $this->assertSame('1 test passed · 1 proposal', $panel->counts(['passed' => 1, 'proposals' => 1]));
+        $this->assertSame('12 tests passed · 0 proposals', $panel->counts(['passed' => 12]));
+        $this->assertSame('https://shop.example/pathly/deployed/send', $panel->getDeployedUrl());
     }
 
     public function testPanelIsHiddenFromOtherRoles(): void

@@ -26,11 +26,11 @@ class ErrorMessage
         $status = $e->getStatus();
         $byCode = [
             'not_configured' => __('Connect Pathly first: paste an API key in Stores > Configuration > Pathly.'),
-            'assistant_off' => __('Lumi is paused. You can record your Flow yourself in Pathly, without code.'),
+            'assistant_off' => __('The Pathly agent is paused. You can record your Flow yourself in Pathly, without code.'),
             'assistant_quota' => __(
-                'You have used all of today\'s Lumi trials. Try again tomorrow, or choose a plan with more trials.'
+                'You have used all of today\'s agent trials. Try again tomorrow.'
             ),
-            'assistant_busy' => __('Lumi is very busy. Try again in a minute.'),
+            'assistant_busy' => __('The Pathly agent is very busy. Try again in a minute.'),
             'PLAN_LIMIT' => __('Your Pathly plan has reached its limit: %1', $e->getMessage()),
         ];
         if ($code !== null && isset($byCode[$code])) {

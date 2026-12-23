@@ -20,14 +20,14 @@
 <body>
 <h1>Pathly Checkout Monitoring</h1>
 <p>User and installation guide, version 1.0.0. For Magento Open Source and Adobe Commerce 2.4.6, 2.4.7 and 2.4.8.</p>
-<p class="lead">Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.</p>
+<p class="lead">Pathly tests your site like a visitor and tells you when something breaks.</p>
 
-<p><strong>The extension is free. It connects to a Pathly account: the Solo plan is free, without credit card. Paid Pathly plans are a separate subscription (prices on pathlyhq.com).</strong></p>
+<p><strong>The extension is free. It connects to a Pathly account: 50 Ping are free and the 14-day trial needs no card. The Pathly subscription is separate (prices on pathlyhq.com).</strong></p>
 
 <h2>1. What the extension does</h2>
 <ul>
   <li><strong>Ping</strong>: Pathly checks every 5 minutes that the shop answers. An existing Ping of the shop is attached, without duplicate.</li>
-  <li><strong>Flow of the checkout, prepared by Lumi</strong>: add a product to the cart, then go to the payment page. Lumi also proposes the customer sign-in and the contact form. Each proposed Flow is replayed before it is shown. You validate it in one click.</li>
+  <li><strong>Flow of the checkout, prepared by Pathly</strong>: add a product to the cart, then go to the payment page. Pathly also proposes the customer sign-in and the contact form. Each proposed Flow is replayed before it is shown. You validate it in one click.</li>
   <li><strong>Replay after an update</strong>: after <code>setup:upgrade</code>, or when Magento or a module changes version.</li>
   <li><strong>Dashboard panel</strong>: state, last failure with its screenshot, plan and quotas.</li>
   <li><strong>Availability badge</strong>, off by default.</li>
@@ -39,7 +39,7 @@
   <tr><th>PHP</th><td>8.1 to 8.4, as supported by your Magento version</td></tr>
   <tr><th>Cron</th><td>The Magento cron must run (replay and badge refresh every 5 minutes).</td></tr>
   <tr><th>Outgoing HTTPS</th><td>The shop must reach <code>https://api.pathlyhq.com</code>. No other address is called.</td></tr>
-  <tr><th>Pathly account</th><td>Free Solo plan, without credit card.</td></tr>
+  <tr><th>Pathly account</th><td>50 free Ping and a 14-day trial, without a card.</td></tr>
 </table>
 
 <h2>3. Installation</h2>
@@ -58,15 +58,15 @@ bin/magento cache:flush</pre>
 </ol>
 <img src="screenshots/1-settings-en.png" alt="Settings">
 
-<h2>5. Flow of the checkout with Lumi</h2>
+<h2>5. Flow of the checkout with Pathly</h2>
 <ol>
   <li>In the <strong>Flow of the checkout</strong> group, tick "I manage this shop and allow Pathly to open it to prepare the Flow".</li>
-  <li>Click <strong>Prepare the Flow with Lumi</strong>. It takes one to two minutes.</li>
-  <li>Lumi lists the Flows that passed their replay. Click <strong>Validate this Flow</strong> on the one you want. Pathly runs it at once, then at the frequency of your plan.</li>
+  <li>Click <strong>Prepare the Flow with Pathly</strong>. It takes one to two minutes.</li>
+  <li>Pathly lists the Flows that passed their replay. Click <strong>Validate this Flow</strong> on the one you want. Pathly runs it at once, then at the frequency of your plan.</li>
 </ol>
-<p>Lumi pays nothing, submits no form and only types test values. If Lumi finds nothing (heavily customized theme), record the Flow in Pathly, without code, and type its identifier in <strong>Other Flows to replay</strong>.</p>
-<img src="screenshots/2-lumi-en.png" alt="Lumi">
-<p>Errors you may see: Lumi is paused, all trials of the day are used (the number depends on the plan), Lumi is busy (try again in a minute), the plan has no Flow left.</p>
+<p>Pathly pays nothing, submits no form and only types test values. If Pathly finds nothing (heavily customized theme), record the Flow in Pathly, without code, and type its identifier in <strong>Other Flows to replay</strong>.</p>
+<img src="screenshots/2-lumi-en.png" alt="Pathly">
+<p>Errors you may see: Pathly is paused, all trials of the day are used (the number depends on the plan), Pathly is busy (try again in a minute), the plan has no Flow left.</p>
 
 <h2>6. Replay after an update</h2>
 <p>Two signals ask for a replay: every <code>bin/magento setup:upgrade</code>, and a change of the installed versions (Magento, modules) seen by the cron every 5 minutes. The replay waits for the end of the maintenance mode. Two replays are at least 10 minutes apart. Turn it off with <strong>Replay the Flows after an update</strong>.</p>
@@ -84,7 +84,7 @@ bin/magento pathly:sync --replay   # replay the Flows now</pre>
 <h2>9. Access control</h2>
 <table>
   <tr><th>Pathly_Monitoring::config</th><td>Settings (Stores &gt; Configuration &gt; Pathly)</td></tr>
-  <tr><th>Pathly_Monitoring::lumi</th><td>Prepare and validate a Flow with Lumi</td></tr>
+  <tr><th>Pathly_Monitoring::lumi</th><td>Prepare and validate a Flow with Pathly</td></tr>
   <tr><th>Pathly_Monitoring::dashboard</th><td>Panel of the dashboard</td></tr>
 </table>
 

@@ -81,7 +81,7 @@ define(['jquery'], function ($) {
         }
 
         /**
-         * Poll the trial until Lumi is done.
+         * Poll the trial until the agent is done.
          *
          * @param {String} trial
          * @param {Number} count

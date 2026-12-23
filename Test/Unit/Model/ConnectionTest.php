@@ -15,6 +15,7 @@ use Pathly\Monitoring\Model\Connection;
 use Pathly\Monitoring\Model\Dashboard\StatusProvider;
 use Pathly\Monitoring\Model\ErrorMessage;
 use Pathly\Monitoring\Model\Ping;
+use Pathly\Monitoring\Model\Proof;
 use Pathly\Monitoring\Model\State;
 use Pathly\Monitoring\Test\Unit\Helper;
 use PHPUnit\Framework\TestCase;
@@ -30,6 +31,7 @@ class ConnectionTest extends TestCase
     private State $state;
     private Ping $ping;
     private StatusProvider $status;
+    private Proof $proof;
 
     private function connection(array $state = []): Connection
     {
@@ -39,7 +41,8 @@ class ConnectionTest extends TestCase
         $this->state = $this->memoryState($state);
         $this->ping = $this->createMock(Ping::class);
         $this->status = $this->createMock(StatusProvider::class);
-        return new Connection($this->clients, $this->state, $this->ping, new ErrorMessage(), $this->status);
+        $this->proof = $this->createMock(Proof::class);
+        return new Connection($this->clients, $this->state, $this->ping, new ErrorMessage(), $this->status, $this->proof);
     }
 
     public function testValidKey(): void

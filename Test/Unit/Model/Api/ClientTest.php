@@ -40,6 +40,33 @@ class ClientTest extends TestCase
         $this->assertSame(7, $request['timeout']);
     }
 
+    public function testV7RoutesUseTheSiteDomain(): void
+    {
+        $this->transport->answer(200, ['content' => 'tok'])->answer(202, ['queued' => true])
+            ->answer(200, ['items' => [['id' => 'p'], 'junk']])->answer(200, ['ok' => true]);
+        $this->assertSame(['content' => 'tok'], $this->client->getOwnershipProof('Shop.Example.com'));
+        $this->client->signalDeployed('shop.example.com', 'manual');
+        $this->assertSame([['id' => 'p']], $this->client->listProposals('shop.example.com'));
+        $this->client->getSiteStatus('shop.example.com');
+        $urls = array_map(fn ($r) => $r['method'] . ' ' . $r['url'], $this->transport->requests);
+        $this->assertSame([
+            'GET https://api.pathlyhq.com/v1/sites/shop.example.com/ownership-proof',
+            'POST https://api.pathlyhq.com/v1/sites/shop.example.com/deployed',
+            'GET https://api.pathlyhq.com/v1/sites/shop.example.com/proposals',
+            'GET https://api.pathlyhq.com/v1/sites/shop.example.com/status',
+        ], $urls);
+        $this->assertSame(
+            ['url' => 'https://shop.example.com', 'source' => 'magento', 'reason' => 'manual'],
+            json_decode($this->transport->requests[1]['body'], true)
+        );
+    }
+
+    public function testSiteDomainIsCheckedBeforeEnteringAPath(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->client->getOwnershipProof('shop.example/../account');
+    }
+
     public function testListScenariosFollowsCursors(): void
     {
         $this->transport

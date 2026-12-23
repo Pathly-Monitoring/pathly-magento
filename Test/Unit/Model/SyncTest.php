@@ -12,6 +12,7 @@ use Pathly\Monitoring\Model\Api\ApiException;
 use Pathly\Monitoring\Model\Badge;
 use Pathly\Monitoring\Model\Config;
 use Pathly\Monitoring\Model\Ping;
+use Pathly\Monitoring\Model\Proof;
 use Pathly\Monitoring\Model\Replay;
 use Pathly\Monitoring\Model\Sync;
 use Pathly\Monitoring\Test\Unit\Helper;
@@ -28,6 +29,7 @@ class SyncTest extends TestCase
     private Replay $replay;
     private Badge $badge;
     private LoggerInterface $logger;
+    private Proof $proof;
 
     private function sync(array $state = []): Sync
     {
@@ -38,8 +40,9 @@ class SyncTest extends TestCase
         $this->replay = $this->createMock(Replay::class);
         $this->replay->method('check')->willReturn(['result' => 'nothing']);
         $this->badge = $this->createMock(Badge::class);
+        $this->proof = $this->createMock(Proof::class);
         $this->logger = $this->createMock(LoggerInterface::class);
-        return new Sync($config, $this->memoryState($state), $this->ping, $this->replay, $this->badge, $this->logger);
+        return new Sync($config, $this->memoryState($state), $this->ping, $this->replay, $this->badge, $this->proof, $this->logger);
     }
 
     public function testNothingBeforeConnection(): void
@@ -57,7 +60,7 @@ class SyncTest extends TestCase
         $this->ping->expects($this->once())->method('ensure')->willReturn('ping');
         $this->replay->expects($this->once())->method('check')->with(true);
         $this->assertSame(
-            ['connected' => true, 'ping' => 'ping', 'replay' => ['result' => 'nothing'], 'badge' => 'off'],
+            ['connected' => true, 'ping' => 'ping', 'proof' => 'none', 'replay' => ['result' => 'nothing'], 'badge' => 'off'],
             $sync->run(true)
         );
     }
@@ -93,5 +96,27 @@ class SyncTest extends TestCase
         $sync = $this->sync(['pingId' => 'p']);
         $this->badge->method('refresh')->willThrowException(new InvalidArgumentException('Unexpected badge address.'));
         $this->assertSame('error', $sync->run()['badge']);
+    }
+
+    public function testProofRetriedAndSynced(): void
+    {
+        $sync = $this->sync(['pingId' => 'p']);
+        $this->proof->method('retry')->willReturn(true);
+        $this->assertSame('synced', $sync->run()['proof']);
+    }
+
+    public function testProofAlreadyPrinted(): void
+    {
+        $sync = $this->sync(['pingId' => 'p']);
+        $this->proof->method('retry')->willReturn(false);
+        $this->proof->method('tag')->willReturn(['name' => 'pathly-verification', 'content' => 'x']);
+        $this->assertSame('ok', $sync->run()['proof']);
+    }
+
+    public function testPingMissingAndNeverTried(): void
+    {
+        $sync = $this->sync();
+        $this->ping->expects($this->once())->method('ensure')->willReturn(null);
+        $this->assertNull($sync->run()['ping']);
     }
 }

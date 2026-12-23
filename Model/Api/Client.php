@@ -135,7 +135,57 @@ class Client
     }
 
     /**
-     * Lumi: recognize the shop and tell whether a trial is possible.
+     * Proof of ownership: the tag Pathly wants in the head of the home page.
+     * `GET /v1/sites/{site}/ownership-proof`.
+     *
+     * @param string $site Domain of the shop
+     * @return array
+     */
+    public function getOwnershipProof(string $site): array
+    {
+        return $this->request('GET', '/v1/sites/' . $this->site($site) . '/ownership-proof');
+    }
+
+    /**
+     * Signal "I updated": Pathly replays the tests and compares. `POST /v1/sites/{site}/deployed`.
+     *
+     * @param string $site Domain of the shop
+     * @param string $reason `update_magento`, `update_module`, `setup_upgrade` or `manual`
+     * @return array
+     */
+    public function signalDeployed(string $site, string $reason): array
+    {
+        return $this->request(
+            'POST',
+            '/v1/sites/' . $this->site($site) . '/deployed',
+            ['url' => 'https://' . strtolower($site), 'source' => 'magento', 'reason' => $reason]
+        );
+    }
+
+    /**
+     * Scenarios proposed by Pathly for the shop. `GET /v1/sites/{site}/proposals`.
+     *
+     * @param string $site Domain of the shop
+     * @return array<int, array>
+     */
+    public function listProposals(string $site): array
+    {
+        return $this->items($this->request('GET', '/v1/sites/' . $this->site($site) . '/proposals'));
+    }
+
+    /**
+     * State of the shop: all good, or what fails. `GET /v1/sites/{site}/status`.
+     *
+     * @param string $site Domain of the shop
+     * @return array
+     */
+    public function getSiteStatus(string $site): array
+    {
+        return $this->request('GET', '/v1/sites/' . $this->site($site) . '/status');
+    }
+
+    /**
+     * Agent: recognize the shop and tell whether a trial is possible.
      *
      * @param string $url Address of the shop
      * @return array
@@ -146,7 +196,7 @@ class Client
     }
 
     /**
-     * Lumi: prepare Flows for the shop. The answer comes later.
+     * Agent: prepare Flows for the shop. The answer comes later.
      *
      * @param string $url Address of the shop
      * @return string Identifier of the trial
@@ -158,7 +208,7 @@ class Client
     }
 
     /**
-     * Lumi: read a trial and its proposed Flows.
+     * Agent: read a trial and its proposed Flows.
      *
      * @param string $id
      * @return array
@@ -169,7 +219,7 @@ class Client
     }
 
     /**
-     * Lumi: save one proposed Flow as a monitored Flow.
+     * Agent: save one proposed Flow as a monitored Flow.
      *
      * @param string $id Trial
      * @param int $index Proposal
@@ -236,6 +286,20 @@ class Client
             throw new ApiException('The badge could not be read.', $response['status']);
         }
         return $svg;
+    }
+
+    /**
+     * Check a domain before it enters a path.
+     *
+     * @param string $site
+     * @return string
+     */
+    private function site(string $site): string
+    {
+        if (!preg_match('/^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/i', $site)) {
+            throw new InvalidArgumentException('Invalid site domain.');
+        }
+        return rawurlencode(strtolower($site));
     }
 
     /**
