@@ -20,14 +20,13 @@ Lumi pays nothing, submits no form and only types test values. You validate each
 |---|---|
 | Magento Open Source or Adobe Commerce | 2.4.6, 2.4.7, 2.4.8, 2.4.9 |
 | PHP | 8.1 to 8.5, as supported by your Magento version |
-| Pathly account | free Solo plan, without credit card: [create an account](https://pathlyhq.com/fr/login?mode=signup&ref=magento&utm_source=magento&utm_medium=module) |
+| Pathly account | 14-day free trial, without a card, then from €7 per scenario per month excl. VAT. 50 Ping are free: [create an account](https://pathlyhq.com/fr/login?mode=signup&ref=magento&utm_source=magento&utm_medium=module) |
 
 ## Installation
 
-With Composer, from the Adobe Commerce Marketplace once the module is listed there:
+The module is not on the Adobe Commerce Marketplace or on Packagist yet. Download the archive of a [GitHub release](https://github.com/Pathly-Monitoring/pathly-magento/releases), unzip it into `app/code/Pathly/Monitoring`, then:
 
 ```bash
-composer require pathly/module-monitoring
 bin/magento module:enable Pathly_Monitoring
 bin/magento setup:upgrade
 bin/magento cache:flush
