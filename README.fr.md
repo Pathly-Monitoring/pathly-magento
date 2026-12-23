@@ -20,14 +20,13 @@ Lumi ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de tes
 |---|---|
 | Magento Open Source ou Adobe Commerce | 2.4.6, 2.4.7, 2.4.8 |
 | PHP | 8.1 à 8.4, selon votre version de Magento |
-| Compte Pathly | offre Solo gratuite, sans carte bancaire : [créer un compte](https://pathlyhq.com/fr/login?mode=signup&ref=magento&utm_source=magento&utm_medium=module) |
+| Compte Pathly | essai gratuit de 14 jours, sans carte, puis dès 7 € HT par scénario et par mois. 50 Ping gratuits : [créer un compte](https://pathlyhq.com/fr/login?mode=signup&ref=magento&utm_source=magento&utm_medium=module) |
 
 ## Installation
 
-Avec Composer, depuis l'Adobe Commerce Marketplace une fois le module publié :
+Le module n'est pas encore sur l'Adobe Commerce Marketplace ni sur Packagist. Téléchargez l'archive d'une [version GitHub](https://github.com/Pathly-Monitoring/pathly-magento/releases), décompressez-la dans `app/code/Pathly/Monitoring`, puis :
 
 ```bash
-composer require pathly/module-monitoring
 bin/magento module:enable Pathly_Monitoring
 bin/magento setup:upgrade
 bin/magento cache:flush
