@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Pathly\Monitoring\Model\Dashboard;
 
+use InvalidArgumentException;
 use Magento\Framework\App\CacheInterface;
 use Magento\Framework\Serialize\Serializer\Json;
 use Pathly\Monitoring\Model\Api\ApiException;
@@ -102,6 +103,11 @@ class StatusProvider
             'flows' => [],
             'lastFailure' => null,
             'lastReplay' => $this->state->get('lastReplay'),
+            'lastDeploy' => $this->state->get('deployAt'),
+            'deployError' => $this->state->get('deployError'),
+            'problems' => 0,
+            'passed' => 0,
+            'proposals' => 0,
             'fetchedAt' => time(),
         ];
         try {
@@ -123,10 +129,48 @@ class StatusProvider
                 $failures[] = $data['ping'];
             }
             $data['lastFailure'] = $this->lastFailure($client, $failures);
+            $data['problems'] = count($failures);
+            $data['passed'] = $this->countPassed($client, array_merge($data['flows'], $data['ping'] === null ? [] : [$data['ping']]));
+            $data['proposals'] = $this->countProposals($client);
         } catch (ApiException $e) {
             $data['error'] = $this->errors->from($e);
         }
         return $data;
+    }
+
+    /**
+     * Tests passed in the last runs of the scenarios.
+     *
+     * @param Client $client
+     * @param array $scenarios
+     * @return int
+     */
+    private function countPassed(Client $client, array $scenarios): int
+    {
+        $passed = 0;
+        foreach ($scenarios as $scenario) {
+            foreach ($client->listRuns($scenario['id'], 20) as $run) {
+                if (($run['status'] ?? '') === 'ok') {
+                    $passed++;
+                }
+            }
+        }
+        return $passed;
+    }
+
+    /**
+     * Scenarios proposed by Pathly. A route not deployed yet (404) counts for none.
+     *
+     * @param Client $client
+     * @return int
+     */
+    private function countProposals(Client $client): int
+    {
+        try {
+            return count($client->listProposals($this->config->getSiteHost()));
+        } catch (ApiException | InvalidArgumentException $e) {
+            return 0;
+        }
     }
 
     /**

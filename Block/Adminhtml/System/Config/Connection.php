@@ -15,7 +15,7 @@ use Pathly\Monitoring\Model\Config;
 use Pathly\Monitoring\Model\State;
 
 /**
- * State of the connection, or the link to create a free account.
+ * State of the connection, or the link to start the 14-day trial.
  */
 class Connection extends Field
 {
@@ -65,9 +65,9 @@ class Connection extends Field
             return '<p>' . $this->escapeHtml(__('No Pathly account is connected yet.')) . '</p>'
                 . '<p><a class="action-default" target="_blank" rel="noopener noreferrer" href="'
                 . $this->escapeUrl(Config::SIGNUP_URL) . '">'
-                . $this->escapeHtml(__('Create a free account')) . '</a></p>'
+                . $this->escapeHtml(__('Start the 14-day trial')) . '</a></p>'
                 . '<p class="note">' . $this->escapeHtml(__(
-                    'The Solo plan is free, without credit card. Then, in Pathly: Settings, API keys. '
+                    'Start the 14-day trial in Pathly, then go to Settings, API keys. '
                     . 'Paste the key below.'
                 )) . '</p>' . $this->notes();
         }

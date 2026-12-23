@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace Pathly\Monitoring\Model;
 
 /**
- * Flows of the shop: those saved with Lumi from the module, and those typed in the settings.
+ * Flows of the shop: those saved with the agent from the module, and those typed in the settings.
  */
 class Flows
 {
@@ -33,7 +33,7 @@ class Flows
     }
 
     /**
-     * Remember a Flow saved with Lumi.
+     * Remember a Flow saved with the agent.
      *
      * @param string $id
      * @return void
@@ -46,7 +46,7 @@ class Flows
     }
 
     /**
-     * Flows saved with Lumi.
+     * Flows saved with the agent.
      *
      * @return string[]
      */

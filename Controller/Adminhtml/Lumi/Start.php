@@ -10,7 +10,7 @@ namespace Pathly\Monitoring\Controller\Adminhtml\Lumi;
 use Magento\Framework\Exception\LocalizedException;
 
 /**
- * Start a trial of Lumi on the shop, after the administrator confirmed managing it.
+ * Start a trial of the agent on the shop, after the administrator confirmed managing it.
  */
 class Start extends AbstractLumi
 {

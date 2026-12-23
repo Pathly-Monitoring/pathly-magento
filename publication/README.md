@@ -9,7 +9,7 @@ Tout ce qu'il faut pour publier l'extension `pathly/module-monitoring` (module `
 | `listing-en.md` | Fiche à soumettre, en anglais (titre, résumé, description, FAQ, notes de version, catégories, compatibilité) |
 | `fiche-fr.md` | La même fiche en français, pour relecture |
 | `user-guide-en.pdf` (source `user-guide-en.html`) | Guide d'installation et d'utilisation en anglais, exigé par la revue (au moins un document en anglais) |
-| `screenshots/*-en.png`, `screenshots/*-fr.png` | Captures 1440 × 900 (ou de la zone utile) faites sur Magento 2.4.8-p3 en Docker, administration en anglais puis en français : 1 réglages, 2 propositions de Lumi, 3 encart du tableau de bord, 4 badge en pied de page |
+| `screenshots/*-en.png`, `screenshots/*-fr.png` | Captures 1440 × 900 (ou de la zone utile) faites sur Magento 2.4.8-p3 en Docker, administration en anglais puis en français : 1 réglages, 2 propositions de Pathly, 3 encart du tableau de bord, 4 badge en pied de page |
 | `assets/icon.svg`, `assets/icon-{128,240,512}.png` | Icône (sans logo Magento ni Adobe, comme le veut la revue marketing) |
 | `assets/banner-{fr,en}-1280x640.png` | Bannière (GitHub, réseaux, galerie si besoin) |
 | Archive | `build/pathly-module-monitoring-<version>.zip`, construite par la CI et jointe à chaque release GitHub |

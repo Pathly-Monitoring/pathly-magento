@@ -16,7 +16,7 @@ use Pathly\Monitoring\Model\Config;
 use Pathly\Monitoring\Model\Flows;
 
 /**
- * Button that asks Lumi to prepare the Flow of the checkout, and its result.
+ * Button that asks the Pathly agent to prepare the Flow of the checkout, and its result.
  */
 class Lumi extends Field
 {
@@ -67,7 +67,7 @@ class Lumi extends Field
             return '<p>' . $this->escapeHtml(__('Save an API key first.')) . '</p>';
         }
         if (!$this->_authorization->isAllowed(self::ACL)) {
-            return '<p>' . $this->escapeHtml(__('Your role does not allow you to use Lumi.')) . '</p>';
+            return '<p>' . $this->escapeHtml(__('Your role does not allow you to use the Pathly agent.')) . '</p>';
         }
         $count = count($this->flows->ids());
         $init = [
@@ -80,18 +80,21 @@ class Lumi extends Field
         ];
         return '<div class="pathly-lumi" data-mage-init="' . $this->escapeHtmlAttr($this->json->serialize($init)) . '">'
             . '<p>' . $this->escapeHtml(__(
-                'Lumi recognizes Magento and prepares the Flow of your checkout: add a product to the cart, '
+                'Pathly, the AI test agent, recognizes Magento and prepares the Flow of your checkout: add a product to the cart, '
                 . 'then go to the payment page. Each proposed Flow is replayed before it is shown to you.'
             )) . '</p>'
             . '<p class="note">' . $this->escapeHtml(__(
-                'Lumi pays nothing, submits no form and only types test values. Each run creates a test cart.'
+                'The agent pays nothing, submits no form and only types test values. Each run creates a test cart.'
             )) . '</p>'
             . '<p><label><input type="checkbox" class="pathly-lumi-owner"/> '
             . $this->escapeHtml(__('I manage this shop and allow Pathly to open it to prepare the Flow.'))
             . '</label></p>'
             . '<p><button type="button" class="action-secondary pathly-lumi-start" disabled="disabled">'
-            . $this->escapeHtml(__('Prepare the Flow with Lumi')) . '</button></p>'
+            . $this->escapeHtml(__('Prepare the Flow with the agent')) . '</button></p>'
             . '<div class="pathly-lumi-output" aria-live="polite"></div>'
+            . '<p class="note">' . $this->escapeHtml(__(
+                'Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial.'
+            )) . '</p>'
             . '<p class="note">' . $this->escapeHtml(__('Flows of the shop: %1', $count)) . '</p>'
             . '</div>';
     }
@@ -104,9 +107,9 @@ class Lumi extends Field
     private function texts(): array
     {
         return [
-            'working' => (string) __('Lumi is preparing your Flows. It takes one to two minutes.'),
-            'none' => (string) __('Lumi did not find a Flow that passes on this shop. You can record it in Pathly.'),
-            'failed' => (string) __('Lumi could not finish. Try again later.'),
+            'working' => (string) __('The agent is preparing your Flows. It takes one to two minutes.'),
+            'none' => (string) __('The agent did not find a Flow that passes on this shop. You can record it in Pathly.'),
+            'failed' => (string) __('The agent could not finish. Try again later.'),
             'validate' => (string) __('Validate this Flow'),
             'saved' => (string) __('Flow saved. Pathly runs it now, and after each update.'),
             'already' => (string) __('Already saved'),

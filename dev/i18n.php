@@ -8,7 +8,7 @@ declare(strict_types=1);
 /*
  * Phrases of the module and their translations.
  *   php dev/i18n.php          list the phrases (one per line)
- *   php dev/i18n.php --check  fail if a phrase is missing from i18n/{fr_FR,de_DE,es_ES}.csv,
+ *   php dev/i18n.php --check  fail if a phrase is missing from i18n/{fr_FR,de_DE,es_ES,it_IT,pt_BR}.csv,
  *                             or if a CSV has a phrase the module no longer uses
  * Phrases: __('...') in PHP and templates (concatenated literals included),
  * translatable labels of system.xml, acl.xml and widget.xml.
@@ -41,7 +41,7 @@ if (!in_array('--check', $argv, true)) {
     exit(0);
 }
 $failed = false;
-foreach (['fr_FR', 'de_DE', 'es_ES'] as $locale) {
+foreach (['fr_FR', 'de_DE', 'es_ES', 'it_IT', 'pt_BR'] as $locale) {
     $csv = $root . '/i18n/' . $locale . '.csv';
     $known = [];
     $handle = fopen($csv, 'r');
@@ -69,7 +69,7 @@ foreach (['fr_FR', 'de_DE', 'es_ES'] as $locale) {
         }
     }
 }
-echo $failed ? "Translations incomplete\n" : count($phrases) . " phrases, translated in fr_FR, de_DE and es_ES\n";
+echo $failed ? "Translations incomplete\n" : count($phrases) . " phrases, translated in fr_FR, de_DE, es_ES, it_IT and pt_BR\n";
 exit($failed ? 1 : 0);
 
 /**

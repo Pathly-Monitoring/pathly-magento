@@ -113,4 +113,15 @@ class Config
         $url = $store === null ? '' : (string) $store->getBaseUrl(UrlInterface::URL_TYPE_WEB, true);
         return $url === '' ? (string) $this->scopeConfig->getValue('web/secure/base_url') : $url;
     }
+
+    /**
+     * Domain of the shop (host of the store address), lower case. Empty when unknown.
+     *
+     * @return string
+     */
+    public function getSiteHost(): string
+    {
+        $host = parse_url($this->getStoreUrl(), PHP_URL_HOST);
+        return is_string($host) ? strtolower($host) : '';
+    }
 }
