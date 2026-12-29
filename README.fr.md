@@ -100,4 +100,4 @@ Voir la section « Development » du [README anglais](README.md) : tests unitair
 
 ## Licence
 
-[OSL-3.0](LICENSE.txt). Questions : simon@pathlyhq.com.
+[OSL-3.0](LICENSE.txt). Questions : contact@pathlyhq.com.
