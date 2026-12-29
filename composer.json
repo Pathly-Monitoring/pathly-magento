@@ -1,8 +1,8 @@
 {
     "name": "pathly/module-monitoring",
-    "description": "Pathly for Magento: Ping of the shop, Flow of the checkout prepared by Lumi, replay after each update, dashboard panel and availability badge.",
+    "description": "Pathly for Magento: Ping of the shop, Flow of the checkout prepared by Pathly, replay after each update, dashboard panel and availability badge.",
     "type": "magento2-module",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "license": "OSL-3.0",
     "keywords": [
         "magento",

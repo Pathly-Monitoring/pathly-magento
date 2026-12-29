@@ -12,10 +12,13 @@ $panel = $block->getPanel();
     <div class="dashboard-item-title"><?= $escaper->escapeHtml(__('Pathly')) ?></div>
     <?php if (empty($panel['connected'])): ?>
         <p><?= $escaper->escapeHtml(__('Know before your customers when your checkout breaks.')) ?></p>
+        <p class="note"><?= $escaper->escapeHtml(__(
+            'Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial.'
+        )) ?></p>
         <p>
             <a class="action-default" target="_blank" rel="noopener noreferrer"
                href="<?= $escaper->escapeUrl($block->getSignupUrl()) ?>">
-                <?= $escaper->escapeHtml(__('Create a free account')) ?></a>
+                <?= $escaper->escapeHtml(__('Start the 14-day trial')) ?></a>
             <a href="<?= $escaper->escapeUrl($block->getSettingsUrl()) ?>">
                 <?= $escaper->escapeHtml(__('Paste an API key')) ?></a>
         </p>
@@ -23,6 +26,10 @@ $panel = $block->getPanel();
         <?php if (!empty($panel['error'])): ?>
             <p class="message message-warning"><?= $escaper->escapeHtml($panel['error']) ?></p>
         <?php endif; ?>
+        <?php [$headline, $headlineClass] = $block->headline($panel); ?>
+        <p class="pathly-headline <?= $escaper->escapeHtmlAttr($headlineClass) ?>">
+            <strong><?= $escaper->escapeHtml($headline) ?></strong></p>
+        <p class="pathly-counts"><?= $escaper->escapeHtml($block->counts($panel)) ?></p>
         <table class="pathly-states">
             <tbody>
             <tr>
@@ -51,7 +58,7 @@ $panel = $block->getPanel();
                     <th scope="row"><?= $escaper->escapeHtml(__('Flow of the checkout')) ?></th>
                     <td>
                         <a href="<?= $escaper->escapeUrl($block->getSettingsUrl()) ?>">
-                            <?= $escaper->escapeHtml(__('Prepare it with Lumi')) ?></a>
+                            <?= $escaper->escapeHtml(__('Prepare it with the agent')) ?></a>
                     </td>
                 </tr>
             <?php endif; ?>
@@ -86,6 +93,14 @@ $panel = $block->getPanel();
                     <?= $escaper->escapeHtml(__('Change plan')) ?></a>
             </p>
         <?php endif; ?>
+        <form method="post" class="pathly-deployed" action="<?= $escaper->escapeUrl($block->getDeployedUrl()) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <button type="submit" class="action-secondary">
+                <?= $escaper->escapeHtml(__('I just updated my shop')) ?></button>
+        </form>
+        <p class="note"><?= $escaper->escapeHtml(__(
+            'Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial.'
+        )) ?></p>
         <p>
             <a target="_blank" rel="noopener noreferrer" href="<?= $escaper->escapeUrl($block->getAppUrl()) ?>">
                 <?= $escaper->escapeHtml(__('Open Pathly')) ?></a>

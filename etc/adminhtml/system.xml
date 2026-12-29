@@ -31,7 +31,7 @@
             <group id="flow" translate="label" sortOrder="20" showInDefault="1">
                 <label>Flow of the checkout</label>
                 <field id="lumi" translate="label" sortOrder="10" showInDefault="1">
-                    <label>Lumi</label>
+                    <label>Pathly, the AI test agent</label>
                     <frontend_model>Pathly\Monitoring\Block\Adminhtml\System\Config\Lumi</frontend_model>
                 </field>
                 <field id="replay_after_update" translate="label comment" type="select" sortOrder="20"

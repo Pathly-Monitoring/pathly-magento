@@ -65,8 +65,8 @@ class LumiTest extends TestCase
     public static function unavailable(): array
     {
         return [
-            ['off', 'Lumi is paused'],
-            ['quota', 'all of today\'s Lumi trials'],
+            ['off', 'The Pathly agent is paused'],
+            ['quota', 'all of today\'s agent trials'],
             ['unreachable', 'could not open the shop'],
             ['url_blocked', 'the shop must be public'],
             [null, 'cannot prepare a Flow for this shop'],
@@ -90,7 +90,7 @@ class LumiTest extends TestCase
         $this->client->method('detectSite')->willReturn(['available' => true]);
         $this->client->method('startTrial')->willThrowException(new ApiException('Busy', 429, 'assistant_busy'));
         $this->expectException(LocalizedException::class);
-        $this->expectExceptionMessage('Lumi is very busy');
+        $this->expectExceptionMessage('The Pathly agent is very busy');
         $lumi->start();
     }
 

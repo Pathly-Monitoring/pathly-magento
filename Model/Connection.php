@@ -23,13 +23,15 @@ class Connection
      * @param Ping $ping
      * @param ErrorMessage $errors
      * @param StatusProvider $status
+     * @param Proof $proof
      */
     public function __construct(
         private readonly ClientFactory $clients,
         private readonly State $state,
         private readonly Ping $ping,
         private readonly ErrorMessage $errors,
-        private readonly StatusProvider $status
+        private readonly StatusProvider $status,
+        private readonly Proof $proof
     ) {
     }
 
@@ -73,6 +75,7 @@ class Connection
             'plan' => (string) ($account['plan']['name'] ?? ''),
         ]);
         $this->ping->ensure($apiKey);
+        $this->proof->sync();
         $this->status->clean();
     }
 

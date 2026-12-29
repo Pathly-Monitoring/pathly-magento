@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace Pathly\Monitoring\Controller\Adminhtml\Lumi;
 
 /**
- * Progress of a trial of Lumi.
+ * Progress of a trial of the agent.
  */
 class Status extends AbstractLumi
 {
