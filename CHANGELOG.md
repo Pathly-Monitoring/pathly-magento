@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0](https://github.com/Pathly-Monitoring/pathly-magento/compare/v1.1.0...v1.2.0) (2026-12-29)
+
+
+### Évolutions
+
+* module Magento 1.1.0, preuve de propriété, signal de mise à jour, état de la boutique ([00444a7](https://github.com/Pathly-Monitoring/pathly-magento/commit/00444a757ad288b2071c2717ad1008c70be02633))
+* module Pathly_Monitoring pour Magento 2.4.6 à 2.4.8 ([aa89555](https://github.com/Pathly-Monitoring/pathly-magento/commit/aa895557c5c63f0158bd62913828cf0566bd28b0))
+
+
+### Corrections
+
+* compatible PHP 8.5 et Magento 2.4.9 ([#2](https://github.com/Pathly-Monitoring/pathly-magento/issues/2)) ([05a4075](https://github.com/Pathly-Monitoring/pathly-magento/commit/05a40757b2e8a2a7361a6563ea96c7b0c49a9dd8))
+* désinstallation propre aussi pour un module copié dans app/code ([06a5c31](https://github.com/Pathly-Monitoring/pathly-magento/commit/06a5c312faf9ebcebc77e7dcf205950b762557ff))
+* encart du tableau de bord et propositions de Lumi lisibles ([267d56a](https://github.com/Pathly-Monitoring/pathly-magento/commit/267d56a19766a135659cd868d32b5bb2ff890197))
+
 ## 1.1.0 (2026-12-22)
 
 ### Évolutions
