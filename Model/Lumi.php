@@ -13,9 +13,9 @@ use Pathly\Monitoring\Model\Api\ClientFactory;
 use Pathly\Monitoring\Model\Dashboard\StatusProvider;
 
 /**
- * Lumi, the assistant of Pathly, prepares the Flow of the checkout.
+ * The AI test agent of Pathly, prepares the Flow of the checkout.
  *
- * Lumi recognizes Magento (cart up to the payment page, sign-in, contact
+ * The agent recognizes Magento (cart up to the payment page, sign-in, contact
  * form). Each proposed Flow is replayed once by Pathly before it is shown.
  * The administrator validates one in a click. The only address sent is the
  * address of the shop, from the Magento settings.
@@ -133,7 +133,7 @@ class Lumi
     }
 
     /**
-     * Why Lumi cannot try the shop.
+     * Why the agent cannot try the shop.
      *
      * @param string $reason
      * @return \Magento\Framework\Phrase
@@ -141,13 +141,13 @@ class Lumi
     private function unavailable(string $reason): \Magento\Framework\Phrase
     {
         $messages = [
-            'off' => __('Lumi is paused. You can record your Flow yourself in Pathly, without code.'),
+            'off' => __('The Pathly agent is paused. You can record your Flow yourself in Pathly, without code.'),
             'quota' => __(
-                'You have used all of today\'s Lumi trials. Try again tomorrow, or choose a plan with more trials.'
+                'You have used all of today\'s agent trials. Try again tomorrow.'
             ),
             'unreachable' => __('Pathly could not open the shop. Check that it is online and public.'),
             'url_blocked' => __('Pathly cannot open this address: the shop must be public.'),
         ];
-        return $messages[$reason] ?? __('Lumi cannot prepare a Flow for this shop right now.');
+        return $messages[$reason] ?? __('The Pathly agent cannot prepare a Flow for this shop right now.');
     }
 }

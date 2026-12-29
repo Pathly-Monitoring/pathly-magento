@@ -28,6 +28,7 @@ class Sync
      * @param Ping $ping
      * @param Replay $replay
      * @param Badge $badge
+     * @param Proof $proof
      * @param LoggerInterface $logger
      */
     public function __construct(
@@ -36,6 +37,7 @@ class Sync
         private readonly Ping $ping,
         private readonly Replay $replay,
         private readonly Badge $badge,
+        private readonly Proof $proof,
         private readonly LoggerInterface $logger
     ) {
     }
@@ -56,6 +58,7 @@ class Sync
         if ($summary['ping'] === null && time() - $lastAttempt >= self::PING_RETRY_SEC) {
             $summary['ping'] = $this->ping->ensure();
         }
+        $summary['proof'] = $this->proof->retry() ? 'synced' : ($this->proof->tag() === null ? 'none' : 'ok');
         $summary['replay'] = $this->replay->check($forceReplay);
         $summary['badge'] = 'off';
         if ($this->config->isBadgeEnabled()) {

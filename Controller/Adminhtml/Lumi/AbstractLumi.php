@@ -16,7 +16,7 @@ use Magento\Framework\Exception\LocalizedException;
 use Pathly\Monitoring\Model\Lumi;
 
 /**
- * Base of the Lumi actions: POST only (form key checked by Magento), JSON answer.
+ * Base of the the agent actions: POST only (form key checked by Magento), JSON answer.
  */
 abstract class AbstractLumi extends Action implements HttpPostActionInterface
 {

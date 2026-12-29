@@ -81,4 +81,14 @@ class ConfigTest extends TestCase
         $this->store->method('getBaseUrl')->willReturn('');
         $this->assertSame('https://fallback.example/', $this->config()->getStoreUrl());
     }
+
+    public function testSiteHostIsTheLowerCaseDomain(): void
+    {
+        $this->store = $this->createMock(Store::class);
+        $this->store->method('getBaseUrl')->willReturn('https://Shop.Example:8443/fr/');
+        $this->assertSame('shop.example', $this->config()->getSiteHost());
+        $this->store = $this->createMock(Store::class);
+        $this->store->method('getBaseUrl')->willReturn('');
+        $this->assertSame('', $this->config()->getSiteHost());
+    }
 }

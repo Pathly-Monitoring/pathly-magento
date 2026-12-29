@@ -113,7 +113,8 @@ class StatusProviderTest extends TestCase
                 ['id' => self::RUN, 'status' => 'fail', 'created_at' => '2026-11-02T09:00:00Z', 'message' => 'No cart'],
                 ['id' => 'older', 'status' => 'fail', 'created_at' => '2026-10-01T09:00:00Z'],
             ],
-        ][$id]);
+        ][$id] ?? []);
+        $this->client->method('listProposals')->willReturn([['id' => 'a'], ['id' => 'b']]);
         $this->client->expects($this->once())->method('getRun')->with(self::RUN)
             ->willReturn(['screenshotUrl' => 'https://api.pathlyhq.com/public/run-shot/abc.123.sig']);
 
@@ -139,6 +140,7 @@ class StatusProviderTest extends TestCase
             'screenshotUrl' => 'https://api.pathlyhq.com/public/run-shot/abc.123.sig',
         ], $panel['lastFailure']);
         $this->assertSame(['at' => 1], $panel['lastReplay']);
+        $this->assertSame([2, 1, 2], [$panel['problems'], $panel['passed'], $panel['proposals']]);
         $this->assertSame($panel, json_decode((string) $this->saved, true));
     }
 
@@ -184,8 +186,11 @@ class StatusProviderTest extends TestCase
         $provider = $this->provider(['pingId' => self::PING]);
         $this->client->method('getAccount')->willReturn([]);
         $this->client->method('getScenario')->willReturnOnConsecutiveCalls(['lastStatus' => 'ok'], ['lastStatus' => null]);
-        $this->client->expects($this->never())->method('listRuns');
-        $this->assertSame('ok', $provider->get()['ping']['status']);
+        $this->client->method('listRuns')->willReturn([['status' => 'ok'], ['status' => 'ok']]);
+        $this->client->method('listProposals')->willThrowException(new ApiException('Not found', 404));
+        $panel = $provider->get();
+        $this->assertSame('ok', $panel['ping']['status']);
+        $this->assertSame([0, 2, 0], [$panel['problems'], $panel['passed'], $panel['proposals']]);
         $this->cached = null;
         $this->assertNull($provider->get()['ping']['status']);
     }
@@ -202,5 +207,36 @@ class StatusProviderTest extends TestCase
         $provider = $this->provider();
         $this->cache->expects($this->once())->method('remove')->with(StatusProvider::CACHE_KEY);
         $provider->clean();
+    }
+
+    public function testEmptyCachedCopyIsIgnored(): void
+    {
+        $provider = $this->provider();
+        $this->cached = '';
+        $this->client->method('getAccount')->willReturn([]);
+        $this->assertTrue($provider->get()['connected']);
+    }
+
+    public function testInvalidAddressForProposalsCountsNone(): void
+    {
+        $provider = $this->provider();
+        $this->client->method('getAccount')->willReturn([]);
+        $this->client->method('listProposals')->willThrowException(new \InvalidArgumentException('Unexpected address.'));
+        $this->assertSame(0, $provider->get()['proposals']);
+    }
+
+    public function testNewestFailureWinsOverAnOlderOne(): void
+    {
+        $provider = $this->provider(['pingId' => self::PING, 'flowIds' => [self::FLOW_B]]);
+        $this->client->method('getAccount')->willReturn([]);
+        $this->client->method('getScenario')->willReturnCallback(fn ($id) => [
+            self::PING => ['name' => 'Ping', 'lastStatus' => 'fail'],
+            self::FLOW_B => ['name' => 'login', 'lastStatus' => 'fail'],
+        ][$id]);
+        $this->client->method('listRuns')->willReturnCallback(fn ($id) => [
+            self::FLOW_B => [['id' => 'a', 'status' => 'fail', 'created_at' => '2026-11-01T09:00:00Z']],
+            self::PING => [['id' => 'b', 'status' => 'fail', 'created_at' => '2026-11-03T09:00:00Z']],
+        ][$id]);
+        $this->assertSame('Ping', $provider->get()['lastFailure']['scenario']);
     }
 }

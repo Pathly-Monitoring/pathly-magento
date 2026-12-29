@@ -14,6 +14,9 @@
 .pathly-panel .pathly-pending { color: #5f6368; }
 .pathly-panel .pathly-failure { margin: 1rem 0; padding: 1rem; background: #fdf3f2; border-left: 4px solid #b3261e; }
 .pathly-panel .pathly-shot { display: block; max-width: 36rem; width: 100%; border: 1px solid #ccc; margin: .8rem 0 0; }
+.pathly-panel .pathly-headline { font-size: 1.8rem; margin: 0 0 .4rem; }
+.pathly-panel .pathly-counts { color: #5f6368; }
+.pathly-panel .pathly-deployed { margin: 1rem 0; }
 .pathly-panel .pathly-plan { color: #41362f; }
 .pathly-lumi .pathly-lumi-proposal { margin: .8rem 0; }
 .pathly-lumi .pathly-lumi-proposal .action-primary { margin-left: 1rem; }
