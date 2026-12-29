@@ -114,4 +114,4 @@ The CI (GitHub Actions) runs the Magento Coding Standard, the unit tests on PHP 
 
 ## License
 
-[OSL-3.0](LICENSE.txt). Questions: simon@pathlyhq.com.
+[OSL-3.0](LICENSE.txt). Questions: contact@pathlyhq.com.
