@@ -32,8 +32,6 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-Ou depuis l'archive d'une [release GitHub](https://github.com/Pathly-Monitoring/pathly-magento/releases) : la déplier dans `app/code/Pathly/Monitoring`, puis lancer les trois dernières commandes.
-
 ## Configuration
 
 1. Dans Pathly : Réglages, Clés d'API. Créez une clé, de préférence limitée à un Espace, avec les portées `org:read scenarios:read scenarios:write runs:read runs:trigger assistant:run assistant:save status:read status:write`.
